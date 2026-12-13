@@ -10,11 +10,12 @@ window.COURSE_DATA = {
       "context": "A model with fewer rules is not automatically more useful. The regional lab already selects among rule budgets; a controlled analysis should explain the price paid for compactness rather than rank models by accuracy alone.",
       "data": "Assigned CP4, feature sets A and B; use the existing validation grid and the fixed calendar comparator.",
       "evidence": "BA-versus-rule-count curves with seed variability; table of eligible configurations, terms per rule and total terms; one decision rationale per feature set.",
-      "minimum": "How do actual rule counts and effective lengths change across existing rule caps? Plot validation BA vs complexity for both feature sets; compare with the calendar baseline.",
+      "minimum": "How do actual rule counts and effective lengths change across existing rule caps? Plot validation BA vs complexity for both feature sets; compare with the calendar baseline. Required regional evidence: Compare the accuracy-complexity trade-off of the selected regional models and interpret the compact rules in physical feature units.",
       "extension": "Estimate uncertainty across seeds and compare fixed predictive-loss tolerances.",
       "guardrail": "Do not optimize a new learner here (X23) or invent a new selection policy (X25).",
       "lu": "LU2, LU4, LU6",
-      "lo": "LO2, LO4, LO7"
+      "lo": "LO2, LO4, LO7",
+      "regionalRequirement": "Use the instructor-approved IEFS platform and the allocated Portuguese CP4 energy/weather dataset. Part B must answer the topic using evidence from that region; supplementary controls do not replace this evidence."
     },
     {
       "id": "X02",
@@ -26,11 +27,12 @@ window.COURSE_DATA = {
       "context": "Near-duplicate fuzzy premises can waste representational capacity, but similar antecedents need not have similar consequents or influence on prediction. Compression must preserve the original as a comparison.",
       "data": "Assigned region validation snapshots and a synthetic duplicate-rule control; choose one classifier only.",
       "evidence": "Before/after rule matrices and counts; BA or disagreement, score distortion, coverage, consistency and run time; explain at least one changed prediction.",
-      "minimum": "Find redundant pairs on validation; compare geometric vs activation redundancy and remove or merge one candidate in a separately callable model variant.",
+      "minimum": "Find redundant pairs on validation; compare geometric vs activation redundancy and remove or merge one candidate in a separately callable model variant. Required regional evidence: Demonstrate compression on the assigned CP4 and compare native scores, high-demand errors and rule coverage before and after the operation.",
       "extension": "Evaluate error, coverage, fidelity and complexity after compression.",
       "guardrail": "Keep original predictor; textual hiding is not pruning; predeclare merge/deletion policy.",
       "lu": "LU2, LU6",
-      "lo": "LO2, LO3, LO4"
+      "lo": "LO2, LO3, LO4",
+      "regionalRequirement": "Use the instructor-approved IEFS platform and the allocated Portuguese CP4 energy/weather dataset. Part B must answer the topic using evidence from that region; supplementary controls do not replace this evidence."
     },
     {
       "id": "X03",
@@ -42,11 +44,12 @@ window.COURSE_DATA = {
       "context": "IEFS separates geometric premises, native firing and aggregation weights. Different operators or input distributions can lead to different apparent separation among the same rules.",
       "data": "Assigned CP4 with a fixed bootstrap anchor set and moving past window; two-rule synthetic cases with controlled centers, widths and operators.",
       "evidence": "Three aligned pairwise heatmaps, valid pair counts, membership/activation curves and an agreement plot; runtime versus number of rules if feasible.",
-      "minimum": "Compare pairwise geometric, activation and routing matrices; construct examples where they disagree.",
+      "minimum": "Compare pairwise geometric, activation and routing matrices; construct examples where they disagree. Required regional evidence: Compare geometry, activation and routing on common regional anchor inputs; inspect actual energy/weather rule pairs.",
       "extension": "Analyze different operators with matched geometric premises.",
       "guardrail": "A common reference and feature space are mandatory; winner routing alone is not geometric separation.",
       "lu": "LU2",
-      "lo": "LO2, LO3"
+      "lo": "LO2, LO3",
+      "regionalRequirement": "Use the instructor-approved IEFS platform and the allocated Portuguese CP4 energy/weather dataset. Part B must answer the topic using evidence from that region; supplementary controls do not replace this evidence."
     },
     {
       "id": "X04",
@@ -58,11 +61,12 @@ window.COURSE_DATA = {
       "context": "Joint similarity hides feature-level overlap. Linguistic collisions may occur when distinct rule premises receive the same label, or near-identical sets are described differently.",
       "data": "Assigned region, a small grid in the physical domain of two or three continuous features, and synthetic identical-center/different-width sets.",
       "evidence": "Membership curves in physical units; per-feature similarity matrices; collision table with centers, widths and labels; synthetic checks of symmetry and width sensitivity.",
-      "minimum": "Use per-feature membership curves and compare the width sensitivity of intersection and affinity; produce overlap heatmaps.",
+      "minimum": "Use per-feature membership curves and compare the width sensitivity of intersection and affinity; produce overlap heatmaps. Required regional evidence: Show membership curves in the physical units of actual regional weather/energy features and interpret overlapping linguistic labels.",
       "extension": "Design a per-feature overlap diagnostic and examine linguistic collisions.",
       "guardrail": "Existing joint metrics are not a validated partition naming scheme.",
       "lu": "LU2, LU4",
-      "lo": "LO2, LO3, LO5"
+      "lo": "LO2, LO3, LO5",
+      "regionalRequirement": "Use the instructor-approved IEFS platform and the allocated Portuguese CP4 energy/weather dataset. Part B must answer the topic using evidence from that region; supplementary controls do not replace this evidence."
     },
     {
       "id": "X05",
@@ -70,15 +74,16 @@ window.COURSE_DATA = {
       "title": "Interpretability under Increasing Dimensionality",
       "level": "L2",
       "page": 10,
-      "question": "How do extra nuisance dimensions affect geometric and functional interpretability at matched structural capacity?",
+      "question": "How do additional nuisance dimensions affect geometric and functional interpretability of the regional energy classifier at matched structural capacity?",
       "context": "Geometry-based metrics can be sensitive to dimensionality even when added variables are uninformative. An apparent gain in separation can be a mathematical effect rather than a meaningful change in learned knowledge.",
-      "data": "Synthetic binary stream with known informative variables; repeat a small controlled check on the assigned CP4 by adding generated noise only in the topic extension.",
-      "evidence": "Dimension-versus-BA, rule count, empirical coverage and distinguishability plots; reference-window sensitivity and computational cost; report null results.",
-      "minimum": "Add controlled nuisance dimensions on synthetic data and measure metric and prediction changes at fixed capacity.",
-      "extension": "Separate geometric dimensionality effects from actual functional behavior.",
-      "guardrail": "Do not compare raw geometric scores from unequal feature spaces as a causal result.",
+      "data": "Assigned CP4 and the common feature sets; add seeded, label-independent nuisance variables only in a separate regional topic variant. Synthetic examples may supplement the regional experiment.",
+      "evidence": "Dimension-versus-BA, rule count, empirical coverage and distinguishability on the regional data; seed/reference sensitivity and runtime. Separate metric geometry from learned behavior.",
+      "minimum": "On the assigned CP4 compare 0, 2, 4 and 8 added nuisance dimensions (or a smaller justified grid), using one fixed IEFS architecture, matched rule caps, temporal split and seeds. Compare prediction and interpretability; include controlled geometry checks.",
+      "extension": "Test correlated nuisance variables or a relevance-aware diagnostic in an isolated variant.",
+      "guardrail": "Generate noise without future labels. Unequal feature spaces do not establish causal differences; never change the Part A benchmark.",
       "lu": "LU2, LU4",
-      "lo": "LO2, LO3, LO4"
+      "lo": "LO2, LO3, LO4",
+      "regionalRequirement": "Use the instructor-approved IEFS platform and the allocated Portuguese CP4 energy/weather dataset. Part B must answer the topic using evidence from that region; supplementary controls do not replace this evidence."
     },
     {
       "id": "X06",
@@ -90,11 +95,12 @@ window.COURSE_DATA = {
       "context": "Rules can prefer opposite classes without conflict when they operate in different regions. IEFS reports both mean conflict burden and agreement conditional on overlap.",
       "data": "Controlled two- and three-rule singleton classifiers and assigned regional validation snapshots.",
       "evidence": "Overlap-versus-consistency curves; pairwise conflict map; valid pair counts; detailed local example and sensitivity to reference choice.",
-      "minimum": "Construct rules with controlled overlap and same/opposite class preferences; compare both consistency summaries and inspect conflicts in regional models.",
+      "minimum": "Construct rules with controlled overlap and same/opposite class preferences; compare both consistency summaries and inspect conflicts in regional models. Required regional evidence: Inspect conflicting rule pairs in the assigned CP4 and describe the weather/calendar regimes associated with conflicts.",
       "extension": "Analyze conflict at different reference windows and class margins.",
       "guardrail": "Use singleton classification for operational conflict. Affine regression is an optional separate investigation.",
       "lu": "LU2, LU4",
-      "lo": "LO2, LO3"
+      "lo": "LO2, LO3",
+      "regionalRequirement": "Use the instructor-approved IEFS platform and the allocated Portuguese CP4 energy/weather dataset. Part B must answer the topic using evidence from that region; supplementary controls do not replace this evidence."
     },
     {
       "id": "X07",
@@ -106,11 +112,12 @@ window.COURSE_DATA = {
       "context": "A high native activation can arise even far from Gaussian centers, and per-feature partition coverage cannot establish joint coverage. Unknown inputs need explicit evidence rather than confident-looking explanations.",
       "data": "Assigned CP4 validation and test reference sets; feasible synthetic out-of-support points within a declared domain; separate categorical constraints.",
       "evidence": "Coverage-threshold curves, support/activation plot, minimum firing and error tables, with missing/out-of-domain cases clearly marked.",
-      "minimum": "Contrast geometric, native and per-feature partition coverage on observed data and feasible synthetic out-of-support points.",
+      "minimum": "Contrast geometric, native and per-feature partition coverage on observed data and feasible synthetic out-of-support points. Required regional evidence: Evaluate coverage and errors on actual regional observations; compare feasible out-of-support controls without claiming full-domain completeness.",
       "extension": "Develop a coverage-aware warning or abstention and evaluate risk/coverage.",
       "guardrail": "No claim of full-domain completeness or reliable extrapolation from empirical coverage.",
       "lu": "LU2, LU6",
-      "lo": "LO2, LO3, LO7"
+      "lo": "LO2, LO3, LO7",
+      "regionalRequirement": "Use the instructor-approved IEFS platform and the allocated Portuguese CP4 energy/weather dataset. Part B must answer the topic using evidence from that region; supplementary controls do not replace this evidence."
     },
     {
       "id": "X08",
@@ -122,11 +129,12 @@ window.COURSE_DATA = {
       "context": "IEFS renders learned rule centers with fixed descriptive anchors. The same normalized term may have different physical meanings if feature scaling or labels change.",
       "data": "Assigned regional dataset and two continuous weather variables with physical units; include boundary, constant and binary-indicator examples.",
       "evidence": "Paired rule cards, label-agreement table, example near boundaries, and term stability over at least two checkpoints with unchanged anchors.",
-      "minimum": "Compare fixed bootstrap terciles and domain-informed labels in physical units; inspect boundary cases and three rules.",
+      "minimum": "Compare fixed bootstrap terciles and domain-informed labels in physical units; inspect boundary cases and three rules. Required regional evidence: Render and compare linguistic labels for regional model rules in physical units using fixed development anchors.",
       "extension": "Develop a transparent domain glossary and compare stability over time.",
       "guardrail": "Names describe centers; human comprehension requires actual evidence.",
       "lu": "LU2, LU4",
-      "lo": "LO3, LO5"
+      "lo": "LO3, LO5",
+      "regionalRequirement": "Use the instructor-approved IEFS platform and the allocated Portuguese CP4 energy/weather dataset. Part B must answer the topic using evidence from that region; supplementary controls do not replace this evidence."
     },
     {
       "id": "X09",
@@ -134,15 +142,16 @@ window.COURSE_DATA = {
       "title": "Explainability of Takagi–Sugeno Consequents",
       "level": "L2",
       "page": 14,
-      "question": "When do local affine coefficient descriptions and observed local output functions give different interpretations of a regression model?",
+      "question": "When do local affine coefficient descriptions and observed local output functions give different interpretations of continuous electricity consumption in the assigned CP4?",
       "context": "An affine Takagi–Sugeno consequent represents a local function rather than a simple class preference. Its coefficients depend on units and do not by themselves reveal the behavior of the complete system.",
-      "data": "Separate scalar regression experiment: UCI Energy Efficiency heating-load target (one output) or a documented synthetic local-affine stream; keep regional binary task unchanged.",
-      "evidence": "Coefficient/function agreement matrices, local surface or slice plots, RMSE/MAE and fidelity residuals; slope impact versus normalized firing if applicable.",
-      "minimum": "Use a separate scalar regression dataset and audited affine models; compare coefficient interpretation and local function agreement.",
-      "extension": "Contrast normalized slope impact with perturbation-based effects.",
-      "guardrail": "Not applicable directly to binary energy target; validate external compatibility and common units.",
+      "data": "Assigned CP4: a separate scalar regression extension with observed six-hour electricity consumption (MWh), the same past-only covariates and chronological boundaries. Use a verified IEFS-compatible affine adapter. Part A remains binary.",
+      "evidence": "Regional MAE/RMSE and comparator, coefficient/function agreement matrices, local slices in physical units, fidelity residuals and slope impacts where applicable.",
+      "minimum": "Verify native prediction fidelity for one approved scalar affine model; run chronological prediction of continuous regional MWh; compare coefficient similarity with local-function agreement on a shared regional reference set.",
+      "extension": "Contrast normalized slope impact with feasible perturbations of regional covariates.",
+      "guardrail": "Never mix binary scores with affine slopes or compare MAE with BA. Verify adapter compatibility; fit scaling on bootstrap only. Coefficients do not imply causal effects.",
       "lu": "LU2, LU6",
-      "lo": "LO2, LO3"
+      "lo": "LO2, LO3",
+      "regionalRequirement": "Use the instructor-approved IEFS platform and the allocated Portuguese CP4 energy/weather dataset. Part B must answer the topic using evidence from that region; supplementary controls do not replace this evidence."
     },
     {
       "id": "X10",
@@ -154,11 +163,12 @@ window.COURSE_DATA = {
       "context": "Model impact parameters, frequency of activation and actual score contributions capture different properties. An attribution must explain a specific output and context.",
       "data": "Assigned CP4 validation snapshots; select two continuous features and representative cases, including errors; use a fixed feasible perturbation scale.",
       "evidence": "Feature rank comparison; per-case signed sensitivity and contribution plots; rank correlation only where comparable, plus fidelity checks.",
-      "minimum": "Compare reported impacts with contribution-weighted impacts and controlled local perturbation effects on a fixed snapshot.",
+      "minimum": "Compare reported impacts with contribution-weighted impacts and controlled local perturbation effects on a fixed snapshot. Required regional evidence: Compare model relevance and local attributions for the same regional energy predictions, including an error if available.",
       "extension": "Compare model-agnostic attribution where feasible, including stability and correlated inputs.",
       "guardrail": "Rule-level contribution is not feature-level attribution; shared weights need not be local.",
       "lu": "LU2, LU4",
-      "lo": "LO2, LO3, LO5"
+      "lo": "LO2, LO3, LO5",
+      "regionalRequirement": "Use the instructor-approved IEFS platform and the allocated Portuguese CP4 energy/weather dataset. Part B must answer the topic using evidence from that region; supplementary controls do not replace this evidence."
     },
     {
       "id": "X11",
@@ -170,11 +180,12 @@ window.COURSE_DATA = {
       "context": "A rule extraction may reproduce predicted labels while producing incorrect numerical scores. A faithful explanation needs an independent native reference, not merely a self-consistent decomposition.",
       "data": "Assigned region, frozen snapshots at several checkpoints; synthetic edge cases (ties, near-zero activations, domain boundaries).",
       "evidence": "Fidelity scope, samples and max errors per checkpoint; failure reproduction with minimal inputs; unit tests including a known negative control.",
-      "minimum": "Audit independent native scores/decisions on frozen snapshots, corners, ties and low-coverage points; inject an intentionally incorrect adapter as a negative control.",
+      "minimum": "Audit independent native scores/decisions on frozen snapshots, corners, ties and low-coverage points; inject an intentionally incorrect adapter as a negative control. Required regional evidence: Audit independent native score fidelity for actual regional model states, including low-coverage and error cases where available.",
       "extension": "Add property-based tests and report maximum residual.",
       "guardrail": "A successful numerical audit is scoped to the tested states and inputs.",
       "lu": "LU1, LU2",
-      "lo": "LO1, LO2, LO3"
+      "lo": "LO1, LO2, LO3",
+      "regionalRequirement": "Use the instructor-approved IEFS platform and the allocated Portuguese CP4 energy/weather dataset. Part B must answer the topic using evidence from that region; supplementary controls do not replace this evidence."
     },
     {
       "id": "X12",
@@ -186,11 +197,12 @@ window.COURSE_DATA = {
       "context": "A rule with large activation may make only a small contribution to a class score if its consequent is weak. Local explanations should reconstruct the decision at the state that produced it.",
       "data": "Assigned CP4; select a correct high-demand prediction and an error (if none, use a validation or controlled error example clearly labelled).",
       "evidence": "Waterfall or signed bar plots; local rule cards; exact score reconstruction residual and prediction; a comparison table explaining the error or controlled example.",
-      "minimum": "Explain at least one correct and one mistaken prediction; decompose bias and signed rule contributions before learning.",
+      "minimum": "Explain at least one correct and one mistaken prediction; decompose bias and signed rule contributions before learning. Required regional evidence: Reconstruct regional high-demand class scores and discuss the learned energy/weather conditions behind a correct case and an error.",
       "extension": "Compare ranking by firing versus contribution across the same samples.",
       "guardrail": "Explain latent score, not probability; do not claim new decomposition if reusing IEFS.",
       "lu": "LU2, LU4",
-      "lo": "LO2, LO3, LO5"
+      "lo": "LO2, LO3, LO5",
+      "regionalRequirement": "Use the instructor-approved IEFS platform and the allocated Portuguese CP4 energy/weather dataset. Part B must answer the topic using evidence from that region; supplementary controls do not replace this evidence."
     },
     {
       "id": "X13",
@@ -202,11 +214,12 @@ window.COURSE_DATA = {
       "context": "Similar inputs should not necessarily have identical explanations, especially near genuine decision boundaries. Explanation robustness can be studied separately from predictive robustness.",
       "data": "Fixed regional model snapshot; validation observations and bounded perturbations of continuous weather or lag variables; exclude impossible categorical changes.",
       "evidence": "Explanation-change versus input-distance plots, stratified by class stability and coverage; top-rule rank agreement, score shifts, and sample counts.",
-      "minimum": "At fixed model state, perturb feasible inputs at specified physical magnitudes; measure output and contribution/rank changes conditional on prediction stability.",
+      "minimum": "At fixed model state, perturb feasible inputs at specified physical magnitudes; measure output and contribution/rank changes conditional on prediction stability. Required regional evidence: Evaluate explanation stability on real regional observations with feasible perturbations of past-only covariates.",
       "extension": "Compare to SHAP/LIME with identical background and perturbation assumptions.",
       "guardrail": "Separate input perturbation from online model updates; avoid invalid weather/calendar combinations.",
       "lu": "LU2, LU4",
-      "lo": "LO3, LO4, LO5"
+      "lo": "LO3, LO4, LO5",
+      "regionalRequirement": "Use the instructor-approved IEFS platform and the allocated Portuguese CP4 energy/weather dataset. Part B must answer the topic using evidence from that region; supplementary controls do not replace this evidence."
     },
     {
       "id": "X14",
@@ -218,11 +231,12 @@ window.COURSE_DATA = {
       "context": "A counterfactual is a nearby feasible input that changes a prediction. Fuzzy premises may provide candidate regions, but the full native predictor must confirm the new decision.",
       "data": "Assigned CP4 validation snapshot; choose continuous-feature perturbations within documented feasible bounds; use a controlled two-rule example for sanity checks.",
       "evidence": "Original/counterfactual pairs with actual class scores, changed features, coverage, validity rate, median distance, and search cost.",
-      "minimum": "Produce feasible counterfactual candidates using rule geometry and actual native predictions; report validity, distance and sparsity.",
+      "minimum": "Produce feasible counterfactual candidates using rule geometry and actual native predictions; report validity, distance and sparsity. Required regional evidence: Find feasible counterfactuals for assigned-CP4 predictions, respecting immutable calendar, physical ranges and native coverage.",
       "extension": "Compare to a simple black-box search and test coverage constraints.",
       "guardrail": "Freeze time/model, immutable attributes and valid domain; counterfactuals are model-based, not causal actions.",
       "lu": "LU2, LU4",
-      "lo": "LO3, LO5"
+      "lo": "LO3, LO5",
+      "regionalRequirement": "Use the instructor-approved IEFS platform and the allocated Portuguese CP4 energy/weather dataset. Part B must answer the topic using evidence from that region; supplementary controls do not replace this evidence."
     },
     {
       "id": "X15",
@@ -234,11 +248,12 @@ window.COURSE_DATA = {
       "context": "Intrinsic rule decomposition and gradient-based feature attribution explain different internal quantities. An attractive visualization alone is not evidence that an explanation reflects the trained model.",
       "data": "Same regional tabular inputs and chronological split for an IEFS classifier and a small MLP; train only on available past labels, or use a frozen validation-stage comparison with matched training data.",
       "evidence": "Score fidelity/completeness residuals, before/after sanity-check plots, explanation stability and predictive performance; separate feature attributions from rule contributions.",
-      "minimum": "Train small neural baseline on comparable tabular inputs; use Integrated Gradients and compare sanity checks, local stability and representation limits against IEFS.",
+      "minimum": "Train small neural baseline on comparable tabular inputs; use Integrated Gradients and compare sanity checks, local stability and representation limits against IEFS. Required regional evidence: Use the assigned regional data and matched chronology for IEFS and a neural comparator; contrast explanation sanity checks.",
       "extension": "Test attribution sensitivity to baseline and randomized model parameters.",
       "guardrail": "Rule contributions and feature gradients are different units; do not compare magnitude directly.",
       "lu": "LU2, LU3, LU4",
-      "lo": "LO2, LO3, LO4"
+      "lo": "LO2, LO3, LO4",
+      "regionalRequirement": "Use the instructor-approved IEFS platform and the allocated Portuguese CP4 energy/weather dataset. Part B must answer the topic using evidence from that region; supplementary controls do not replace this evidence."
     },
     {
       "id": "X16",
@@ -250,11 +265,12 @@ window.COURSE_DATA = {
       "context": "Persistent identifiers let us inspect how knowledge changes, but a net difference between two snapshots does not reveal events between those snapshots. Adapter identities may depend on surviving rule objects.",
       "data": "Assigned CP4 and a short controlled stream that induces changes; select one native classifier, using the same adapter object throughout each run.",
       "evidence": "Timeline or alluvial diagram, per-rule trajectory, event versus checkpoint count table and immutable snapshot checks.",
-      "minimum": "Track persistent IDs and develop explicit event logs for one model; compare semantic trajectories before and after updates.",
+      "minimum": "Track persistent IDs and develop explicit event logs for one model; compare semantic trajectories before and after updates. Required regional evidence: Track rule identities and semantic changes in the assigned regional stream; use controlled checks only to clarify the observed behavior.",
       "extension": "Detect identity discontinuities and document lineage for births/retirements.",
       "guardrail": "Do not call net checkpoint counts complete event logs; avoid duplicating DSM rule-growth studies.",
       "lu": "LU2, LU6",
-      "lo": "LO2, LO3, LO7"
+      "lo": "LO2, LO3, LO7",
+      "regionalRequirement": "Use the instructor-approved IEFS platform and the allocated Portuguese CP4 energy/weather dataset. Part B must answer the topic using evidence from that region; supplementary controls do not replace this evidence."
     },
     {
       "id": "X17",
@@ -262,15 +278,16 @@ window.COURSE_DATA = {
       "title": "Genuine Knowledge Expansion",
       "level": "L3",
       "page": 22,
-      "question": "Under which controlled conditions does the addition of a rule expand explainable knowledge rather than merely increase structural complexity?",
+      "question": "When does an added rule expand explainable knowledge of regional energy demand rather than merely increase structural complexity?",
       "context": "New rules may represent a genuinely new region, refine existing knowledge or duplicate previous rules. A new identifier alone is insufficient evidence of learning a new concept.",
-      "data": "Controlled stream with distinct novel-region and duplicate-region scenarios; assigned region as a descriptive external check if actual births occur.",
-      "evidence": "Before/after rule plots, novelty indicators separately reported, changes in errors/coverage and actual contributions, cases where creation does not expand knowledge.",
-      "minimum": "Define and test a novelty hypothesis using reference coverage, redundancy and contribution when a rule is added.",
-      "extension": "Compare genuinely new regions with duplicate-rule controls.",
-      "guardrail": "New ID alone is not proof of knowledge expansion; no universal aggregate index.",
+      "data": "Assigned CP4 with rule snapshots and fixed regional reference anchors. Supplement with controlled novel-region and duplicate-rule scenarios using development observations; synthetic sanity checks are optional.",
+      "evidence": "Regional rule timeline, before/after coverage, redundancy, actual contributions and prediction errors; separate observed events from controlled variants; include no-expansion cases.",
+      "minimum": "Audit actual births or their absence in the assigned CP4; define novelty via coverage, redundancy and contribution on common reference inputs. If no births occur, report that finding and test a documented controlled addition on regional development data without changing Part A.",
+      "extension": "Evaluate a conservative expansion criterion on another approved CP4 if feasible.",
+      "guardrail": "A new ID is not proof of knowledge expansion; finite reference evidence is not global. Do not invent births or tune a control using test labels.",
       "lu": "LU2, LU6",
-      "lo": "LO2, LO3, LO4"
+      "lo": "LO2, LO3, LO4",
+      "regionalRequirement": "Use the instructor-approved IEFS platform and the allocated Portuguese CP4 energy/weather dataset. Part B must answer the topic using evidence from that region; supplementary controls do not replace this evidence."
     },
     {
       "id": "X18",
@@ -282,11 +299,12 @@ window.COURSE_DATA = {
       "context": "Moving reference windows change both the model state and the input population being explained. A metric trajectory alone cannot identify explanation drift or concept drift.",
       "data": "Assigned region with bootstrap anchor inputs, trailing 120 eligible inputs, and a short controlled distribution or concept shift.",
       "evidence": "Aligned metric histories, explanation trajectory on fixed cases, score changes and input-shift summary; report known versus unknown shift timing.",
-      "minimum": "Track explanations on fixed anchor inputs and moving reference windows; distinguish model change from input distribution change.",
+      "minimum": "Track explanations on fixed anchor inputs and moving reference windows; distinguish model change from input distribution change. Required regional evidence: Audit explanation changes on fixed anchors and moving windows in the assigned regional stream; distinguish model and input changes.",
       "extension": "Develop an alert for stale explanations evaluated under controlled shifts.",
       "guardrail": "Do not assert concept drift from one metric trajectory alone.",
       "lu": "LU2, LU4, LU6",
-      "lo": "LO2, LO3, LO5"
+      "lo": "LO2, LO3, LO5",
+      "regionalRequirement": "Use the instructor-approved IEFS platform and the allocated Portuguese CP4 energy/weather dataset. Part B must answer the topic using evidence from that region; supplementary controls do not replace this evidence."
     },
     {
       "id": "X19",
@@ -294,15 +312,16 @@ window.COURSE_DATA = {
       "title": "Interpretability Recovery after Concept Drift",
       "level": "L2",
       "page": 24,
-      "question": "Do predictive and interpretability recovery occur on the same time scale after a known concept change?",
+      "question": "How do predictive and interpretability recovery differ under regional energy regime changes and a known controlled shift?",
       "context": "Prediction recovery after a change does not guarantee recovery of interpretable structure. Known drift times in a controlled stream permit separate recovery measurements.",
-      "data": "Reproducible abrupt-shift synthetic stream, with a no-shift control and at least three seeds; regional history as descriptive context only.",
-      "evidence": "Time-aligned BA and interpretability curves, recovery-delay distribution or censored cases, rule/coverage changes and computational overhead.",
-      "minimum": "Use known synthetic shifts; define pre-drift metric reference and recovery tolerance; report predictive and interpretability recovery separately.",
-      "extension": "Compare alternative recovery thresholds or existing adaptation settings.",
-      "guardrail": "Known drift timestamps only in controlled experiments; natural temporal changes not automatically drift labels.",
+      "data": "Assigned CP4 chronological stream and a matched controlled shift/no-shift extension derived from its development data; use at least three seeds for stochastic learners. Synthetic controls may supplement.",
+      "evidence": "Regional chronological BA and metric trajectories; controlled-shift recovery delays or censored cases, rule/coverage changes and cost; label natural events descriptively.",
+      "minimum": "Audit prediction and interpretation trajectories on the original CP4. Predefine recovery reference, tolerance and persistence using development data; run a regional-data-derived controlled shift and no-shift comparator. Measure known-shift recovery or censor it.",
+      "extension": "Compare one predeclared adaptation setting or two recovery thresholds.",
+      "guardrail": "Natural weather and demand regime changes are not ground-truth concept drift. Only controlled shifts have known timestamps; do not alter the common benchmark or tune on test.",
       "lu": "LU2, LU6",
-      "lo": "LO3, LO4, LO7"
+      "lo": "LO3, LO4, LO7",
+      "regionalRequirement": "Use the instructor-approved IEFS platform and the allocated Portuguese CP4 energy/weather dataset. Part B must answer the topic using evidence from that region; supplementary controls do not replace this evidence."
     },
     {
       "id": "X20",
@@ -310,15 +329,16 @@ window.COURSE_DATA = {
       "title": "Explainable Knowledge Forgetting and Recurrence",
       "level": "L3",
       "page": 25,
-      "question": "What evidence distinguishes retained or recovered knowledge from newly learned rules when a previously seen concept returns?",
+      "question": "What evidence distinguishes retained or recovered knowledge from newly learned rules across recurring regional electricity-demand regimes?",
       "context": "A recurring concept may be represented by persistent, modified, retired or newly created rules. Interpretable recurrence requires evidence about knowledge identity and function, not just comparable performance.",
-      "data": "Controlled A–B–A stream with documented label mechanisms and matched no-recurrence control; region as exploratory time context only.",
-      "evidence": "Recurrence timeline, rule lineage and matched pairs, anchor score changes and error trajectories; report unmatched or ambiguous candidates.",
-      "minimum": "Use a controlled A→B→A sequence; examine semantic recurrence and retained/retired knowledge with same-run lineage.",
-      "extension": "Propose a lightweight recurrence explanation or archive for one model.",
-      "guardrail": "Keep scope on traceability and explanation, not full memory architecture redesign.",
+      "data": "Assigned CP4: chronological weekday/weekend, hour-of-day or weather regimes defined on development data; use a separate controlled A-B-A replay of regional development blocks and a non-recurrence control.",
+      "evidence": "Regional regime timeline, rule lineage and matched pairs, anchor score changes and error trajectories; report unmatched or absent recurrence and distinguish controlled replay.",
+      "minimum": "Identify recurrent regional regimes and freeze common anchor inputs before recurrence. Trace persistent rule IDs and semantic/functional similarity; compare with a controlled A-B-A versus A-B-C replay derived from development data, with boundary-safe lags.",
+      "extension": "Prototype a lightweight explanation archive for one learner without modifying its native updates.",
+      "guardrail": "Similarity is not identity; seasonal patterns do not prove recurring concept drift. Controlled replay is separate from the chronological benchmark; never use future test labels.",
       "lu": "LU2, LU6",
-      "lo": "LO3, LO4, LO7"
+      "lo": "LO3, LO4, LO7",
+      "regionalRequirement": "Use the instructor-approved IEFS platform and the allocated Portuguese CP4 energy/weather dataset. Part B must answer the topic using evidence from that region; supplementary controls do not replace this evidence."
     },
     {
       "id": "X21",
@@ -330,11 +350,12 @@ window.COURSE_DATA = {
       "context": "IEFS offers a common rule representation for distinct learners, but not every metric is applicable to every architecture. A fair comparison requires matched task, resources and output semantics.",
       "data": "Assigned CP4 using IEFNN and revised ENFS-Uni0 as the core pair; optional additional native classifier or separate regression comparison with approval.",
       "evidence": "Capability matrix, predictive and structural table, matched reference-window metrics and explanation panels; explicitly mark non-comparable cells.",
-      "minimum": "Select at least two comparable architectures on the same task, same data/splits and matched budgets; compare applicable metrics and fidelity.",
+      "minimum": "Select at least two comparable architectures on the same task, same data/splits and matched budgets; compare applicable metrics and fidelity. Required regional evidence: Compare applicable IEFS metrics across matched architectures on the same CP4, chronology and capacity.",
       "extension": "Compare two additional models only after label and capacity protocols are aligned.",
       "guardrail": "No ranking across classification vs regression; report metric capabilities and unavailable cells; native reconstructions not exact paper reproductions.",
       "lu": "LU2, LU6",
-      "lo": "LO2, LO3, LO4"
+      "lo": "LO2, LO3, LO4",
+      "regionalRequirement": "Use the instructor-approved IEFS platform and the allocated Portuguese CP4 energy/weather dataset. Part B must answer the topic using evidence from that region; supplementary controls do not replace this evidence."
     },
     {
       "id": "X22",
@@ -342,15 +363,16 @@ window.COURSE_DATA = {
       "title": "Sensitivity Analysis of Interpretability Metrics",
       "level": "L1",
       "page": 27,
-      "question": "Which metric responses follow from their definitions, and which observed interpretations are sensitive to parameter choices?",
+      "question": "Which interpretability metric responses are stable under controlled parameter changes and across actual regional energy-model snapshots?",
       "context": "Every metric has a mathematical contract and boundary cases. Small controlled changes can expose invariances, saturation or undefined behavior without training a new model.",
-      "data": "Controlled two- and three-rule examples with one parameter varied at a time; use one regional snapshot as a complementary sanity check.",
-      "evidence": "Sensitivity curves with controlled variables, boundary-case table, numerical residuals and documented test cases. Report valid sample/pair counts.",
-      "minimum": "Change one parameter at a time (center, width, overlap, threshold) on controlled rules; verify expected invariances and boundary behavior.",
-      "extension": "Design analytic counterexamples to a metric interpretation.",
-      "guardrail": "No need to invent a metric; distinguish mathematical properties from human readability.",
+      "data": "Assigned CP4 with fixed IEFS rule snapshots and reference inputs. Use controlled two- or three-rule examples as complementary analytic checks.",
+      "evidence": "Regional sensitivity curves, threshold/width/reference effects, analytic boundary cases and numerical residuals; report valid sample/pair counts and undefined cases.",
+      "minimum": "Select three applicable IEFS metrics. Vary one valid parameter at a time in a controlled check and repeat a sensitivity audit on at least two fixed snapshots from the assigned CP4; compare expected and observed behavior.",
+      "extension": "Construct a counterexample to an overbroad interpretation of a metric.",
+      "guardrail": "Sensitivity is not a universal metric ranking or evidence of human alignment. Maintain valid widths/domains; do not replace undefined metrics with fabricated values.",
       "lu": "LU2",
-      "lo": "LO2, LO3"
+      "lo": "LO2, LO3",
+      "regionalRequirement": "Use the instructor-approved IEFS platform and the allocated Portuguese CP4 energy/weather dataset. Part B must answer the topic using evidence from that region; supplementary controls do not replace this evidence."
     },
     {
       "id": "X23",
@@ -362,11 +384,12 @@ window.COURSE_DATA = {
       "context": "Accuracy, complexity and interpretability can conflict; scalar rankings hide trade-offs. A small multiobjective configuration search can reveal Pareto-efficient alternatives.",
       "data": "Assigned CP4; one native classifier, one feature set and a small predeclared search space on validation; regional benchmark unchanged.",
       "evidence": "Pareto plot, nondominated table, budgets/time, predictive and metric uncertainty, and selected test configuration with clear rationale.",
-      "minimum": "Search model settings on validation only using a small multiobjective design (BA, actual rule count, one applicable interpretability criterion).",
+      "minimum": "Search model settings on validation only using a small multiobjective design (BA, actual rule count, one applicable interpretability criterion). Required regional evidence: Search a small validation-only accuracy/interpretability design on the assigned CP4 and discuss selected energy explanations.",
       "extension": "Compare Pareto front with fixed rule-cap grid; hold out final evaluation.",
       "guardrail": "This is configuration optimization, not X25 fixed-candidate selection; avoid an unvalidated composite index.",
       "lu": "LU2, LU4",
-      "lo": "LO3, LO4"
+      "lo": "LO3, LO4",
+      "regionalRequirement": "Use the instructor-approved IEFS platform and the allocated Portuguese CP4 energy/weather dataset. Part B must answer the topic using evidence from that region; supplementary controls do not replace this evidence."
     },
     {
       "id": "X24",
@@ -378,11 +401,12 @@ window.COURSE_DATA = {
       "context": "Several interpretability measurements may covary because they share inputs, underlying definitions or rule counts. Strong correlation is not proof of semantic equivalence.",
       "data": "Assigned CP4 configurations and a controlled perturbation grid; record state, seed and reference-window ID for each observation.",
       "evidence": "Correlation heatmap with pair counts and missingness, scatterplots, metric-specific cases and dependency/uncertainty discussion.",
-      "minimum": "Study associations among applicable metrics over fixed-model configurations and controlled perturbations, including missing-pair counts.",
+      "minimum": "Study associations among applicable metrics over fixed-model configurations and controlled perturbations, including missing-pair counts. Required regional evidence: Analyze metric associations across actual regional configurations and fixed-reference controls, with valid-pair counts.",
       "extension": "Use rank correlations and clustering with sensitivity to reference samples.",
       "guardrail": "Dependent snapshots/regions are not iid observations; correlation does not establish equivalence.",
       "lu": "LU2",
-      "lo": "LO2, LO3, LO4"
+      "lo": "LO2, LO3, LO4",
+      "regionalRequirement": "Use the instructor-approved IEFS platform and the allocated Portuguese CP4 energy/weather dataset. Part B must answer the topic using evidence from that region; supplementary controls do not replace this evidence."
     },
     {
       "id": "X25",
@@ -394,11 +418,12 @@ window.COURSE_DATA = {
       "context": "Once candidate models have been trained, a transparent choice policy may balance predictive tolerance with complexity and coverage. This is distinct from searching for new hyperparameters.",
       "data": "Fixed validation grid for assigned CP4, same seeds and metrics; no additional configuration fits required for minimum study.",
       "evidence": "Eligibility table, policy decision trace, selection changes versus tolerance, held-out BA/complexity/metrics and baseline comparison.",
-      "minimum": "Freeze candidate set and validation outcomes; compare existing simplicity-first rule with one interpretable selection rule constrained by accuracy loss and metric availability.",
+      "minimum": "Freeze candidate set and validation outcomes; compare existing simplicity-first rule with one interpretable selection rule constrained by accuracy loss and metric availability. Required regional evidence: Compare model selection policies on the assigned CP4 validation grid and audit selected models on authorized test only.",
       "extension": "Test sensitivity to predeclared tolerances and trade-off thresholds.",
       "guardrail": "No new hyperparameter search (X23); no composite index; never choose using test scores.",
       "lu": "LU2, LU4",
-      "lo": "LO2, LO3, LO4"
+      "lo": "LO2, LO3, LO4",
+      "regionalRequirement": "Use the instructor-approved IEFS platform and the allocated Portuguese CP4 energy/weather dataset. Part B must answer the topic using evidence from that region; supplementary controls do not replace this evidence."
     },
     {
       "id": "X26",
@@ -410,11 +435,12 @@ window.COURSE_DATA = {
       "context": "Technical fidelity does not establish that people understand an explanation. Different audiences may need different levels of detail without changing the underlying model.",
       "data": "Assigned CP4 frozen explanation exports; choose one data-scientist persona and one nontechnical energy-use persona, without using real participant data.",
       "evidence": "Paired rule cards, readability/term counts and factual checklist, example of uncertainty and numeric fidelity if a surrogate is provided.",
-      "minimum": "Design role-specific full/compact explanations for data scientist and nontechnical user; compare clarity proxies and numeric faithfulness.",
+      "minimum": "Design role-specific full/compact explanations for data scientist and nontechnical user; compare clarity proxies and numeric faithfulness. Required regional evidence: Design audience-specific explanations of regional high-demand predictions using actual IEFS exports; evaluate numerical faithfulness and clarity proxies.",
       "extension": "If approved, design voluntary comprehension study with objective questions.",
       "guardrail": "Without participants, claim design quality/proxies, not demonstrated comprehension or trust.",
       "lu": "LU4, LU5",
-      "lo": "LO3, LO5, LO6"
+      "lo": "LO3, LO5, LO6",
+      "regionalRequirement": "Use the instructor-approved IEFS platform and the allocated Portuguese CP4 energy/weather dataset. Part B must answer the topic using evidence from that region; supplementary controls do not replace this evidence."
     },
     {
       "id": "X27",
@@ -426,27 +452,29 @@ window.COURSE_DATA = {
       "context": "An interactive explanation interface must keep provenance, units, state and unavailable values visible; a visually attractive dashboard can otherwise obscure model limitations.",
       "data": "Assigned CP4 frozen exported CSV/JSON artifacts, synthetic missing-value fixture and at least two selected checkpoints.",
       "evidence": "Executable dashboard, screenshots of correct/error cases, data-to-display verification table and a short usability design rationale; measured load time.",
-      "minimum": "Build dashboard reading frozen exported results; show rules, contributions, temporal metrics and unavailable data with provenance.",
+      "minimum": "Build dashboard reading frozen exported results; show rules, contributions, temporal metrics and unavailable data with provenance. Required regional evidence: Build a dashboard from actual CP4 exports that links demand, rules, coverage, contributions and temporal evidence.",
       "extension": "Compare alternative visual encodings using a documented usability rubric.",
       "guardrail": "Avoid inventing live inference; no real user data without permission; report limitations.",
       "lu": "LU4, LU6",
-      "lo": "LO3, LO5, LO7"
+      "lo": "LO3, LO5, LO7",
+      "regionalRequirement": "Use the instructor-approved IEFS platform and the allocated Portuguese CP4 energy/weather dataset. Part B must answer the topic using evidence from that region; supplementary controls do not replace this evidence."
     },
     {
       "id": "X28",
       "track": "Human-Centered, Responsible and Applied XAI",
-      "title": "Explainable AI for Healthcare Decision Support",
+      "title": "Explainable High-Demand Alerts and Error Analysis",
       "level": "L2",
       "page": 33,
-      "question": "Can faithful fuzzy rule explanations identify model limitations and informative cases in a public health classification task?",
-      "context": "An interpretable classifier can expose local patterns and errors in health datasets, but a classroom analysis does not validate clinical use. Leakage-safe design and domain semantics are essential.",
-      "data": "UCI Mammographic Mass (tabular, severity target); exclude BI-RADS assessment from the primary predictive inputs per source description, encode nominal shape/margin correctly, and handle missing values from training only. Regional benchmark still required.",
-      "evidence": "Dataset provenance/flow, baseline table, local explanation panels, missingness and limitations; no diagnosis or treatment advice.",
-      "minimum": "Apply IEFS on a public health classification dataset with appropriate leakage-safe split and baseline; explain success/failure, error groups and uncertainty.",
-      "extension": "Compare simple interpretable baseline or post-hoc method.",
-      "guardrail": "No clinical validation or treatment recommendation; static data do not establish natural drift.",
+      "question": "Can faithful fuzzy rule explanations reveal failure modes of high-demand alerts under different regional energy and weather conditions?",
+      "context": "Retrospective high-demand classification can be accurate overall while missing high-demand blocks or producing unnecessary alerts in particular regimes. Explanations can describe model failures without establishing operational or causal validity.",
+      "data": "Assigned CP4, common chronological binary task and IEFS classifier. Define interpretable error strata (e.g. previous cold/heat stress and target calendar) using development data only.",
+      "evidence": "Regional confusion counts, sensitivity/specificity, class denominators and uncertainty; rule-based case panels, coverage and alert limitations. Report strata with insufficient class support.",
+      "minimum": "Compare one IEFS model with the calendar baseline on the same CP4. Inspect false negatives and false positives by predefined weather/calendar strata; explain representative successes and failures with faithful rule contributions and coverage.",
+      "extension": "Evaluate an explanation-aware warning or abstention variant on validation, then the authorized test; report risk versus coverage.",
+      "guardrail": "Do not claim real-time grid reliability, operational forecasting or causal weather effects. The task is retrospective; a faithful explanation can describe a wrong prediction.",
       "lu": "LU5, LU6",
-      "lo": "LO3, LO5, LO6, LO7"
+      "lo": "LO3, LO5, LO6, LO7",
+      "regionalRequirement": "Use the instructor-approved IEFS platform and the allocated Portuguese CP4 energy/weather dataset. Part B must answer the topic using evidence from that region; supplementary controls do not replace this evidence."
     },
     {
       "id": "X29",
@@ -458,27 +486,29 @@ window.COURSE_DATA = {
       "context": "Different postal regions can have different demand scales, weather grids and thresholds. Transfer should distinguish reusable structure from regional semantics and target-local learning.",
       "data": "Assigned target CP4 and one separately approved source CP4, using identical period/split conventions; source chosen without target-test access.",
       "evidence": "Source/target dataset manifest, performance and complexity comparison, physical-unit rule cards and matched-reference explanation comparison; dependency caveats.",
-      "minimum": "After common benchmark, compare one approved source region and target region with non-leaking transfer and target-local baselines; align physical units and class semantics.",
+      "minimum": "After common benchmark, compare one approved source region and target region with non-leaking transfer and target-local baselines; align physical units and class semantics. Required regional evidence: Use the assigned CP4 as target and an approved source CP4; assess transfer against a target-local IEFS baseline without target-test leakage.",
       "extension": "Compare transferable antecedents vs local adaptation.",
       "guardrail": "CP4 is not whole municipality; thresholds regional; avoid using target test in training or selecting source.",
       "lu": "LU2, LU6",
-      "lo": "LO3, LO4, LO7"
+      "lo": "LO3, LO4, LO7",
+      "regionalRequirement": "Use the instructor-approved IEFS platform and the allocated Portuguese CP4 energy/weather dataset. Part B must answer the topic using evidence from that region; supplementary controls do not replace this evidence."
     },
     {
       "id": "X30",
       "track": "Human-Centered, Responsible and Applied XAI",
-      "title": "Fairness and Responsible Explanations in Business Decisions",
+      "title": "Responsible Explanations Across Energy Regimes",
       "level": "L2",
       "page": 35,
-      "question": "Do comparable business-risk predictions have different error, coverage or explanation patterns across documented groups?",
-      "context": "Explainability alone cannot establish fairness or regulatory compliance. Subgroup performance and explanation behavior can reveal failure modes requiring careful interpretation.",
-      "data": "UCI Statlog German Credit or an instructor-approved alternative; document original group variables and ambiguities. Use public attributes only; regional benchmark remains separate.",
-      "evidence": "Data/feature documentation, group confusion matrices and confidence intervals or small-group caveats, explanation comparison and responsible-use limitation statement.",
-      "minimum": "Use a suitable public business/risk dataset with defined subgroup variables; compare performance, coverage and explanation behavior across relevant groups.",
-      "extension": "Investigate a transparent mitigation or uncertainty report.",
-      "guardrail": "No automatic legal compliance/fairness certification; justify subgroup definition and privacy/ethical limits.",
+      "question": "Do error, coverage and explanation behavior differ across predefined regional energy-demand conditions, and what limitations should users know?",
+      "context": "Responsible XAI requires auditing where models are less reliable. In aggregate postal energy data, weather/calendar groups describe operating conditions, not demographic groups or individual fairness.",
+      "data": "Assigned CP4 and common chronological task. Define groups using available previous-block weather, known calendar or predeclared periods; optionally compare an approved second CP4 under matched protocol.",
+      "evidence": "Group confusion counts and valid denominators, TPR/FPR gaps with uncertainty or small-group caveats, coverage and comparable explanation panels; responsible-use statement.",
+      "minimum": "Predefine groups and minimum class denominators on development data. Compare group-level errors, empirical coverage and faithful explanations in the IEFS model and relevant calendar comparator on the same regional timestamps. Report representation and confounding limits.",
+      "extension": "Evaluate a transparent validation-selected warning/reporting policy without tuning on test.",
+      "guardrail": "Energy/weather groups do not measure protected characteristics or household fairness. Do not infer individual attributes, causal effects, regulatory compliance or operational safety.",
       "lu": "LU4, LU5, LU6",
-      "lo": "LO3, LO5, LO6, LO7"
+      "lo": "LO3, LO5, LO6, LO7",
+      "regionalRequirement": "Use the instructor-approved IEFS platform and the allocated Portuguese CP4 energy/weather dataset. Part B must answer the topic using evidence from that region; supplementary controls do not replace this evidence."
     }
   ],
   "regions": [
